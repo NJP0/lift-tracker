@@ -41,6 +41,15 @@ db.on('populate', async (tx) => {
   await tx.table('templates').bulkAdd(DEFAULT_TEMPLATES);
 });
 
+// New built-in exercises from app updates reach existing installs.
+// Only missing ids are added, so your edits to built-ins are kept.
+db.on('ready', async (d) => {
+  const t = (d as typeof db).exercises;
+  const have = new Set(await t.toCollection().primaryKeys());
+  const missing = DEFAULT_EXERCISES.filter((e) => !have.has(e.id));
+  if (missing.length) await t.bulkAdd(missing);
+});
+
 // ---- Backup ----
 
 export async function exportData(): Promise<string> {
