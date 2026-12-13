@@ -4,10 +4,12 @@ import { Recovery } from './screens/Recovery';
 import { History } from './screens/History';
 import { Exercises } from './screens/Exercises';
 import { Settings } from './screens/Settings';
+import { Food } from './screens/Food';
 
 const TABS = [
   { id: 'train', label: 'Train', icon: '🏋️', Screen: Train },
   { id: 'recovery', label: 'Recovery', icon: '🔋', Screen: Recovery },
+  { id: 'food', label: 'Food', icon: '🍽️', Screen: Food },
   { id: 'history', label: 'History', icon: '📅', Screen: History },
   { id: 'exercises', label: 'Exercises', icon: '📈', Screen: Exercises },
   { id: 'settings', label: 'Settings', icon: '⚙️', Screen: Settings },

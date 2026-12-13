@@ -136,3 +136,39 @@ details summary { cursor: pointer; font-weight: 600; }
 .tabbar button.on { color: var(--accent); }
 .tab-icon { font-size: 20px; filter: grayscale(1); opacity: .7; }
 .tabbar button.on .tab-icon { filter: none; opacity: 1; }
+
+/* Food */
+textarea {
+  font: inherit; color: inherit; width: 100%; min-height: 72px; resize: vertical;
+  background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+}
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.pad-body { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.modal.short { height: auto; max-height: 90vh; }
+.seg.wide { display: flex; }
+.seg.wide button { flex: 1; padding: 10px 4px; }
+.modes .chip { padding: 9px 12px; font-size: 14px; }
+.chip-on { border-color: var(--accent); color: var(--accent); }
+.card.inset { background: var(--card-2); }
+.macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.macro-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.macro-grid input { text-align: center; color: var(--text); }
+.preview { width: 100%; max-height: 300px; object-fit: cover; border-radius: var(--radius); }
+.error { color: var(--bad); }
+.busy { display: flex; align-items: center; gap: 12px; padding: 24px 0; justify-content: center; }
+.spinner { width: 22px; height: 22px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+button:disabled { opacity: .4; cursor: default; }
+.range { padding: 6px 0 10px; }
+.range-value { font-size: 22px; }
+.range-bar { position: relative; height: 12px; margin-top: 6px; }
+.range-bar .fill { position: relative; z-index: 1; }
+.band { position: absolute; top: 0; bottom: 0; background: #3ccf7a33; border-left: 2px solid var(--ok); border-right: 2px solid var(--ok); }
+.fill.progress { background: var(--accent); }
+.macro-split { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+.meal-head { padding-bottom: 4px; }
+.meal-head h2 { margin: 0; }
+.target-grid { display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; align-items: center; }
+.target-grid .mini { margin-left: 0; width: 80px; }
+.tabbar button { font-size: 10.5px; }
+.nowrap { white-space: nowrap; }

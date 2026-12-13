@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import type { Template } from '../data/catalog';
-import { db, exportData, importData } from '../data/db';
+import { db, exportData, getTargets, importData, type Targets } from '../data/db';
+import { apiKey } from '../logic/apiKey';
 import { ExercisePicker } from '../components/ExercisePicker';
 import { NumInput } from '../components/NumInput';
 
@@ -46,9 +47,11 @@ export function Settings() {
           </button>
         ))}
       </div>
+      <TargetsCard />
+      <ApiKeyCard />
       <div className="card">
         <h2>Backup</h2>
-        <p className="muted small">Your data lives only on this device. Download a backup now and then.</p>
+        <p className="muted small">Your workouts and food log live only on this device. Download a backup now and then. (Your API key is not included.)</p>
         <div className="chip-row">
           <button className="secondary" onClick={doExport}>Download backup</button>
           <label className="secondary file-btn">
@@ -58,7 +61,61 @@ export function Settings() {
         </div>
         {msg && <p className="small">{msg}</p>}
       </div>
-      <p className="muted small center">Lift Tracker v0.1 · Weights in lb</p>
+      <p className="muted small center">Lift Tracker v0.2 · Weights in lb</p>
+    </div>
+  );
+}
+
+function TargetsCard() {
+  const targets = useLiveQuery(getTargets);
+  if (!targets) return null;
+  const set = (patch: Partial<Targets>) => db.settings.put({ key: 'targets', value: { ...targets, ...patch } });
+  return (
+    <div className="card">
+      <h2>Daily nutrition goals</h2>
+      <div className="target-grid">
+        <span>Calories</span>
+        <NumInput className="mini" ariaLabel="Calories minimum" value={targets.calMin} onChange={(v) => v && set({ calMin: v })} />
+        <span>to</span>
+        <NumInput className="mini" ariaLabel="Calories maximum" value={targets.calMax} onChange={(v) => v && set({ calMax: v })} />
+        <span>Protein g</span>
+        <NumInput className="mini" ariaLabel="Protein minimum" value={targets.proteinMin} onChange={(v) => v && set({ proteinMin: v })} />
+        <span>to</span>
+        <NumInput className="mini" ariaLabel="Protein maximum" value={targets.proteinMax} onChange={(v) => v && set({ proteinMax: v })} />
+        <span>Carbs g</span>
+        <NumInput className="mini" ariaLabel="Carbs target" placeholder="–" value={targets.carbs} onChange={(v) => set({ carbs: v })} />
+        <span />
+        <span className="muted small">optional</span>
+        <span>Fat g</span>
+        <NumInput className="mini" ariaLabel="Fat target" placeholder="–" value={targets.fat} onChange={(v) => set({ fat: v })} />
+        <span />
+        <span className="muted small">optional</span>
+      </div>
+    </div>
+  );
+}
+
+function ApiKeyCard() {
+  const [saved, setSaved] = useState(apiKey.get());
+  const [draft, setDraft] = useState('');
+  return (
+    <div className="card">
+      <h2>AI food estimates</h2>
+      <p className="muted small">
+        Photo and description estimates use your own Anthropic API key (console.anthropic.com → API Keys), about 2–3¢ per estimate.
+        It is stored only on this device: never in backups or on GitHub. Don't paste it anywhere else.
+      </p>
+      {saved ? (
+        <div className="spread">
+          <span className="small">Key saved: ••••{saved.slice(-4)}</span>
+          <button className="ghost danger" onClick={() => { apiKey.clear(); setSaved(''); }}>Remove</button>
+        </div>
+      ) : (
+        <div className="spread">
+          <input type="password" autoComplete="off" placeholder="sk-ant-…" value={draft} onChange={(e) => setDraft(e.target.value)} />
+          <button className="secondary" disabled={!draft.trim().startsWith('sk-ant-')} onClick={() => { apiKey.set(draft); setSaved(apiKey.get()); setDraft(''); }}>Save</button>
+        </div>
+      )}
     </div>
   );
 }
