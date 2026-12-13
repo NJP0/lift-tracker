@@ -2,6 +2,9 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import './styles.css';
+import { initTheme } from './theme';
+
+initTheme();
 
 // Ask the browser not to evict our data under storage pressure.
 navigator.storage?.persist?.();

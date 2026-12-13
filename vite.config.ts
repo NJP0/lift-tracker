@@ -19,8 +19,8 @@ export default defineConfig({
         name: 'Lift Tracker',
         short_name: 'Lift',
         description: 'Track lifts, muscle fatigue and (soon) macros.',
-        theme_color: '#111418',
-        background_color: '#111418',
+        theme_color: '#f3f4f7',
+        background_color: '#f3f4f7',
         display: 'standalone',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },

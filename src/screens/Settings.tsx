@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import type { Template } from '../data/catalog';
 import { db, exportData, getTargets, importData, type Targets } from '../data/db';
 import { apiKey } from '../logic/apiKey';
+import { getThemePref, setThemePref, type ThemePref } from '../theme';
 import { ExercisePicker } from '../components/ExercisePicker';
 import { NumInput } from '../components/NumInput';
 
@@ -47,6 +48,7 @@ export function Settings() {
           </button>
         ))}
       </div>
+      <ThemeCard />
       <TargetsCard />
       <ApiKeyCard />
       <div className="card">
@@ -62,6 +64,23 @@ export function Settings() {
         {msg && <p className="small">{msg}</p>}
       </div>
       <p className="muted small center">Lift Tracker v0.2 · Weights in lb</p>
+    </div>
+  );
+}
+
+function ThemeCard() {
+  const [pref, setPref] = useState<ThemePref>(getThemePref());
+  const options: { id: ThemePref; label: string }[] = [
+    { id: 'light', label: 'Light' }, { id: 'dark', label: 'Dark' }, { id: 'system', label: 'Match phone' },
+  ];
+  return (
+    <div className="card">
+      <h2>Appearance</h2>
+      <div className="seg wide">
+        {options.map((o) => (
+          <button key={o.id} className={pref === o.id ? 'on' : ''} onClick={() => { setThemePref(o.id); setPref(o.id); }}>{o.label}</button>
+        ))}
+      </div>
     </div>
   );
 }
