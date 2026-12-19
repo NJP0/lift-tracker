@@ -44,6 +44,7 @@ export const DEFAULT_EXERCISES: Exercise[] = [
   // Push
   ex('bench-press', 'Barbell Bench Press', { chest: 1, frontDelts: 0.5, triceps: 0.5 }),
   ex('incline-db-press', 'Incline Dumbbell Press', { chest: 1, frontDelts: 0.6, triceps: 0.4 }),
+  ex('incline-bench-press', 'Incline Barbell Press', { chest: 1, frontDelts: 0.6, triceps: 0.5 }),
   ex('db-bench-press', 'Dumbbell Bench Press', { chest: 1, frontDelts: 0.5, triceps: 0.4 }),
   ex('ohp', 'Overhead Press', { frontDelts: 1, sideDelts: 0.5, triceps: 0.5, upperBack: 0.25, abs: 0.25 }),
   ex('standing-shoulder-press', 'Standing Shoulder Press', { frontDelts: 1, sideDelts: 0.5, triceps: 0.5, upperBack: 0.25, abs: 0.25 }),
